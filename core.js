@@ -73,6 +73,12 @@
     const names=SUBJECT_NAMES[lang]||SUBJECT_NAMES['zh-Hant'];
     return Object.keys(SUBJECT_COLORS).map(id=>({id,name:names[id],color:SUBJECT_COLORS[id]}));
   }
+  // 舊版用簡體存了預設科目名稱，開啟時改成繁體；沒有要改的就回傳 null
+  const OLD_NAMES={'国语':'國語','英语':'英語','数学':'數學','社会':'社會'};
+  function fixOldSubjectNames(subjects){
+    if(!Array.isArray(subjects)||!subjects.some(s=>s&&OLD_NAMES[s.name]))return null;
+    return subjects.map(s=>s&&OLD_NAMES[s.name]?{...s,name:OLD_NAMES[s.name]}:s);
+  }
   function subjectOf(plan,id){
     if(!id||!plan||!plan.subjects)return null;
     return plan.subjects.find(s=>s.id===id)||null;
@@ -129,6 +135,6 @@
   window.Core={normalizeEmail,roleFor,canEdit,addShare,removeShare,
     ymd,parseYmd,todayYmd,addDays,daysBetween,weekDays,monthGrid,
     isOverdue,progress,groupByDate,parseBulk,splitExams,nextExam,
-    defaultSubjects,subjectOf,subjectMark,
+    defaultSubjects,fixOldSubjectNames,subjectOf,subjectMark,
     matchSubject,normalizeScan,scanPrompt,fitSize};
 })();
