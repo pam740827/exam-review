@@ -2,7 +2,7 @@
 (function(){
   const S={
   'zh-Hant':{
-    appTitle:'考前複習日曆',print:'🖨 列印',printTitle:'列印或存成 PDF',subjectsBtn:'⚙ 科目',share:'🔗 分享',signout:'登出',
+    appTitle:'考前複習日曆',print:'🖨 列印',printTitle:'列印或存成 PDF',subjectsBtn:'⚙ 名稱與科目',share:'🔗 分享',signout:'登出',
     tabCal:'日曆',tabPool:'待安排',tabExams:'考試',pool:'待安排',
     newItemsPh:'輸入複習項目，一行一項\n例如：數學 第3章',add:'＋ 加入',poolHint:'點一個項目，再點日曆上的某一天，就排進那天。',
     today:'今天',backMonth:'↩ 返回月曆',addExam:'＋ 新增考試',past:'已結束',pastN:'已結束（{n}）',pickPool:'放回待安排',cancel:'取消',
@@ -33,7 +33,7 @@
     errImage:'這張照片打不開，請換一張試試。',errNet:'網路連線有問題，請稍後再試。',errScan:'辨識失敗，請再試一次。',
   },
   'en':{
-    appTitle:'Exam Review Calendar',print:'🖨 Print',printTitle:'Print or save as PDF',subjectsBtn:'⚙ Subjects',share:'🔗 Share',signout:'Sign out',
+    appTitle:'Exam Review Calendar',print:'🖨 Print',printTitle:'Print or save as PDF',subjectsBtn:'⚙ Name & subjects',share:'🔗 Share',signout:'Sign out',
     tabCal:'Calendar',tabPool:'To schedule',tabExams:'Exams',pool:'To schedule',
     newItemsPh:'Enter review items, one per line\ne.g. Math Ch. 3',add:'＋ Add',poolHint:'Tap an item, then tap a day on the calendar to schedule it.',
     today:'Today',backMonth:'↩ Back to month',addExam:'＋ Add exam',past:'Past',pastN:'Past ({n})',pickPool:'Unschedule',cancel:'Cancel',
