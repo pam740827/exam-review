@@ -2,8 +2,8 @@
 (function(){
   // 依序尝试的模型：第一个不能用时换下一个
   const AI_MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite'];
-  // reCAPTCHA v3 网站金钥（公开值）。App Check 设定好之后填进来；空白则不启用 App Check。
-  const RECAPTCHA_SITE_KEY='';
+    // reCAPTCHA Enterprise（Fraud Defense）網站金鑰，公開值，已在 Firebase App Check 註冊；空白則不啟用 App Check。
+  const RECAPTCHA_SITE_KEY='6LeZLEMuAAAAAGdUUcYJxHyzkJe1yLyouCXtkAjy';
   const MAX_SIDE=1600;
 
   // ---- 样式 ----
@@ -65,7 +65,7 @@
       aiMod=await import(FB+'firebase-ai.js');
       if(RECAPTCHA_SITE_KEY&&!appChecked){
         const ac=await import(FB+'firebase-app-check.js');
-        ac.initializeAppCheck(fb.app,{provider:new ac.ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true});
+        ac.initializeAppCheck(fb.app,{provider:new ac.ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true});
         appChecked=true;
       }
       ai=aiMod.getAI(fb.app,{backend:new aiMod.GoogleAIBackend()});
