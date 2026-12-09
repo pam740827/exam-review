@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
@@ -20,7 +20,7 @@
   }
 })();
 </script>
-<title>考前复习日历</title>
+<title>考前複習日曆</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
@@ -220,51 +220,52 @@ body.tab-exams #exam-view{display:block;}
 <body class="readonly">
 
 <header>
-  <select id="plan-select" title="切换复习日历"></select>
+  <select id="plan-select"></select>
   <span class="stat" id="next-exam"></span>
   <span class="stat" id="progress"></span>
   <button id="overdue-btn"></button>
   <div class="hdr-right">
-    <button id="btn-print" title="列印或存成 PDF">🖨 列印</button>
-    <button id="btn-settings" class="edit-only">⚙ 科目</button>
-    <button id="btn-share" class="owner-only">🔗 分享</button>
+    <button id="btn-print" data-i18n="print" data-i18n-title="printTitle"></button>
+    <button id="btn-settings" class="edit-only" data-i18n="subjectsBtn"></button>
+    <button id="btn-share" class="owner-only" data-i18n="share"></button>
+    <select id="lang-select" aria-label="Language"></select>
     <span id="user-email"></span>
-    <button id="btn-signout" class="ghost">登出</button>
+    <button id="btn-signout" class="ghost" data-i18n="signout"></button>
   </div>
 </header>
 
 <div class="tabs">
-  <button id="tab-cal" class="on">日历</button>
-  <button id="tab-pool" class="tab-pool">待安排</button>
-  <button id="tab-exams">考试</button>
+  <button id="tab-cal" class="on" data-i18n="tabCal"></button>
+  <button id="tab-pool" class="tab-pool" data-i18n="tabPool"></button>
+  <button id="tab-exams" data-i18n="tabExams"></button>
 </div>
 
 <main>
   <div class="layout">
     <aside id="pool" class="panel">
-      <h3>待安排 <span id="pool-count" class="hint"></span></h3>
+      <h3><span data-i18n="pool"></span> <span id="pool-count" class="hint"></span></h3>
       <div class="add-box edit-only">
-        <textarea id="new-items" rows="2" placeholder="输入复习项目，一行一项&#10;例如：数学 第3章"></textarea>
+        <textarea id="new-items" rows="2" data-i18n-ph="newItemsPh"></textarea>
         <div class="row">
           <select id="new-subject"></select>
-          <button id="btn-add-items" class="primary">＋ 加入</button>
+          <button id="btn-add-items" class="primary" data-i18n="add"></button>
         </div>
-        <div class="hint">点一个项目，再点日历上的某一天，就排进那天。</div>
+        <div class="hint" data-i18n="poolHint"></div>
       </div>
       <div id="pool-list"></div>
     </aside>
 
     <section id="cal-panel">
       <div id="today-box" class="panel">
-        <h3 id="today-title">今天</h3>
+        <h3 id="today-title"></h3>
         <div id="today-list"></div>
       </div>
       <div class="cal-nav">
         <button id="nav-prev">◀</button>
         <h2 id="cal-title"></h2>
         <button id="nav-next">▶</button>
-        <button id="nav-today">今天</button>
-        <button id="nav-month" style="display:none">↩ 返回月历</button>
+        <button id="nav-today" data-i18n="today"></button>
+        <button id="nav-month" style="display:none" data-i18n="backMonth"></button>
       </div>
       <div id="cal"></div>
       <div id="day-panel" class="panel"></div>
@@ -273,121 +274,121 @@ body.tab-exams #exam-view{display:block;}
 
   <section id="exam-view">
     <div class="cal-nav">
-      <button id="btn-add-exam" class="primary edit-only">＋ 新增考试</button>
+      <button id="btn-add-exam" class="primary edit-only" data-i18n="addExam"></button>
     </div>
     <div id="exam-upcoming" class="panel"></div>
     <details id="exam-past-box">
-      <summary id="exam-past-title">已结束</summary>
+      <summary id="exam-past-title"></summary>
       <div id="exam-past" class="panel"></div>
     </details>
   </section>
 </main>
 
-<div id="pick-bar"><span id="pick-msg"></span><button id="pick-pool">放回待安排</button><button id="pick-cancel">取消</button></div>
+<div id="pick-bar"><span id="pick-msg"></span><button id="pick-pool" data-i18n="pickPool"></button><button id="pick-cancel" data-i18n="cancel"></button></div>
 <div id="toast"></div>
 <div id="print"></div>
 
-<!-- 登录 -->
 <div class="overlay" id="gate"><div class="modal">
-  <h3>📚 考前复习日历</h3>
+  <h3 data-i18n="gateTitle"></h3>
   <p id="gate-msg"></p>
-  <button id="btn-signin" class="primary">用 Google 账号登录</button>
+  <button id="btn-signin" class="primary" data-i18n="signin"></button>
   <p id="gate-err" class="hint" style="color:var(--danger)"></p>
 </div></div>
 
-<!-- 通用确认 -->
 <div class="overlay" id="ask-overlay"><div class="modal">
   <p id="ask-msg"></p>
-  <div class="btns"><button id="ask-no">取消</button><button id="ask-yes" class="primary">确定</button></div>
+  <div class="btns"><button id="ask-no"></button><button id="ask-yes" class="primary"></button></div>
 </div></div>
 
-<!-- 项目选单 -->
 <div class="overlay" id="item-menu"><div class="modal">
   <h3 id="im-title"></h3>
   <div class="menu-btns">
-    <button id="im-move">📅 改到其他日期</button>
-    <button id="im-pool">↩ 放回待安排</button>
-    <button id="im-edit">✏️ 编辑</button>
-    <button id="im-del" style="color:var(--danger)">🗑 删除</button>
-    <button id="im-close">关闭</button>
+    <button id="im-move"></button>
+    <button id="im-pool" data-i18n="imPool"></button>
+    <button id="im-edit" data-i18n="imEdit"></button>
+    <button id="im-del" style="color:var(--danger)" data-i18n="imDel"></button>
+    <button id="im-close" data-i18n="close"></button>
   </div>
 </div></div>
 
-<!-- 编辑项目 -->
 <div class="overlay" id="item-edit"><div class="modal">
-  <h3>编辑复习项目</h3>
-  <label>名称<input id="ie-title" type="text" maxlength="80"/></label>
-  <label>科目<select id="ie-subject"></select></label>
-  <label>日期（空白 = 放在待安排）<input id="ie-date" type="date"/></label>
-  <label style="flex-direction:row;align-items:center;gap:8px;color:var(--text)"><input id="ie-done" type="checkbox"/> 已完成</label>
-  <div class="btns"><button id="ie-cancel">取消</button><button id="ie-save" class="primary">保存</button></div>
+  <h3 data-i18n="editItem"></h3>
+  <label><span data-i18n="name"></span><input id="ie-title" type="text" maxlength="80"/></label>
+  <label><span data-i18n="subject"></span><select id="ie-subject"></select></label>
+  <label><span data-i18n="dateBlank"></span><input id="ie-date" type="date"/></label>
+  <label style="flex-direction:row;align-items:center;gap:8px;color:var(--text)"><input id="ie-done" type="checkbox"/> <span data-i18n="done"></span></label>
+  <div class="btns"><button id="ie-cancel" data-i18n="cancel"></button><button id="ie-save" class="primary" data-i18n="save"></button></div>
 </div></div>
 
-<!-- 过期列表 -->
 <div class="overlay" id="overdue-overlay"><div class="modal">
-  <h3>过期还没做完的项目</h3>
-  <div class="hint">点“改日期”，再点日历上的某一天。</div>
+  <h3 data-i18n="overdueTitle"></h3>
+  <div class="hint" data-i18n="overdueHint"></div>
   <div id="overdue-list"></div>
-  <div class="btns"><button id="overdue-close">关闭</button></div>
+  <div class="btns"><button id="overdue-close" data-i18n="close"></button></div>
 </div></div>
 
-<!-- 考试 -->
 <div class="overlay" id="exam-edit"><div class="modal">
-  <h3 id="ee-heading">新增考试</h3>
-  <label>日期<input id="ee-date" type="date"/></label>
-  <label>科目<select id="ee-subject"></select></label>
-  <label>类型<div class="seg"><button id="ee-major" type="button">大考</button><button id="ee-minor" type="button">小考</button></div></label>
-  <label>名称或范围<input id="ee-title" type="text" maxlength="60" placeholder="例如：期末考、第3-4章"/></label>
-  <div class="btns"><button id="ee-del" class="danger">删除</button><span class="spacer"></span><button id="ee-cancel">取消</button><button id="ee-save" class="primary">保存</button></div>
+  <h3 id="ee-heading"></h3>
+  <label><span data-i18n="date"></span><input id="ee-date" type="date"/></label>
+  <label><span data-i18n="subject"></span><select id="ee-subject"></select></label>
+  <label><span data-i18n="kind"></span><div class="seg"><button id="ee-major" type="button" data-i18n="major"></button><button id="ee-minor" type="button" data-i18n="minor"></button></div></label>
+  <label><span data-i18n="examTitle"></span><input id="ee-title" type="text" maxlength="60" data-i18n-ph="examTitlePh"/></label>
+  <div class="btns"><button id="ee-del" class="danger" data-i18n="delete"></button><span class="spacer"></span><button id="ee-cancel" data-i18n="cancel"></button><button id="ee-save" class="primary" data-i18n="save"></button></div>
 </div></div>
 
-<!-- 科目与名称 -->
 <div class="overlay" id="settings"><div class="modal">
-  <h3>日历设置</h3>
-  <label>日历名称<input id="st-name" type="text" maxlength="40"/></label>
-  <div class="hint">科目（颜色会用在日历上）</div>
+  <h3 data-i18n="settings"></h3>
+  <label><span data-i18n="calName"></span><input id="st-name" type="text" maxlength="40"/></label>
+  <div class="hint" data-i18n="subjectsHint"></div>
   <div id="st-subjects"></div>
-  <div class="subj-row"><input id="st-new" type="text" maxlength="12" placeholder="新科目名称"/><button id="st-add">＋ 新增</button></div>
-  <div class="btns"><button id="st-cancel">取消</button><button id="st-save" class="primary">保存</button></div>
+  <div class="subj-row"><input id="st-new" type="text" maxlength="20" data-i18n-ph="newSubjectPh"/><button id="st-add" data-i18n="addSubject"></button></div>
+  <div class="btns"><button id="st-cancel" data-i18n="cancel"></button><button id="st-save" class="primary" data-i18n="save"></button></div>
 </div></div>
 
-<!-- 分享 -->
 <div class="overlay" id="share"><div class="modal">
-  <h3>分享这份复习日历</h3>
-  <div class="hint">输入对方的 Gmail。孩子请选“可编辑”，才能打勾和排进度。</div>
+  <h3 data-i18n="shareTitle"></h3>
+  <div class="hint" data-i18n="shareHint"></div>
   <div class="share-row">
-    <input id="sh-email" type="email" placeholder="例如 kid@gmail.com" style="flex:1;min-width:0"/>
-    <select id="sh-level"><option value="edit">可编辑</option><option value="view">只能看</option></select>
-    <button id="sh-add" class="primary">分享</button>
+    <input id="sh-email" type="email" placeholder="kid@gmail.com" style="flex:1;min-width:0"/>
+    <select id="sh-level"><option value="edit" data-i18n="canEdit"></option><option value="view" data-i18n="viewOnly"></option></select>
+    <button id="sh-add" class="primary" data-i18n="shareBtn"></button>
   </div>
   <div id="sh-list"></div>
-  <div class="btns"><button id="sh-close">关闭</button></div>
+  <div class="btns"><button id="sh-close" data-i18n="close"></button></div>
 </div></div>
 
-<!-- 新建日历 -->
 <div class="overlay" id="new-plan"><div class="modal">
-  <h3>建立复习日历</h3>
-  <label>名称<input id="np-name" type="text" maxlength="40" placeholder="例如：小明的复习"/></label>
-  <div class="btns"><button id="np-cancel">取消</button><button id="np-save" class="primary">建立</button></div>
+  <h3 data-i18n="newPlan"></h3>
+  <label><span data-i18n="name"></span><input id="np-name" type="text" maxlength="40" data-i18n-ph="newPlanPh"/></label>
+  <div class="btns"><button id="np-cancel" data-i18n="cancel"></button><button id="np-save" class="primary" data-i18n="create"></button></div>
 </div></div>
 
-<!-- 与周行程网站共用同一份 Firebase 设定（同一个 Firebase 项目） -->
+<!-- 與週行程網站共用同一份 Firebase 設定（同一個 Firebase 專案） -->
 <script src="/weekly-schedule/firebase-config.js"></script>
+<script src="i18n.js"></script>
 <script src="core.js"></script>
 <script>
 const C=window.Core;
-const FB='https://www.gstatic.com/firebasejs/10.14.1/';
+const tr=I18N.t;
+const FB='https://www.gstatic.com/firebasejs/13.4.0/';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const MOBILE=window.matchMedia('(max-width:700px)');
-const DOW=['一','二','三','四','五','六','日'];
 const MAX_IN_CELL=4;
 const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function safeColor(c){return /^#[0-9a-f]{6}$/i.test(c||'')?c:'#888888';}
+const isEn=()=>I18N.lang==='en';
 function mdLabel(s){const d=C.parseYmd(s);return `${d.getMonth()+1}/${d.getDate()}`;}
-function dowLabel(s){return DOW[(C.parseYmd(s).getDay()+6)%7];}
+function dowIdx(s){return (C.parseYmd(s).getDay()+6)%7;}
+function dayLabel(s){return isEn()?`${I18N.dow(dowIdx(s))} ${mdLabel(s)}`:`${mdLabel(s)}（${I18N.dow(dowIdx(s))}）`;}
+function kindLabel(k){return tr(k==='minor'?'minor':'major');}
+function examText(ex,{star=true}={}){
+  const s=C.subjectOf(plan,ex.subjectId),sn=s?s.name:'';
+  const head=isEn()?[sn,kindLabel(ex.kind)].filter(Boolean).join(' '):sn+kindLabel(ex.kind);
+  return (star?'★ ':'')+head+(ex.title?(isEn()?': ':'：')+ex.title:'');
+}
 
-// ---------- 状态 ----------
+// ---------- 狀態 ----------
 let fb=null,user=null,myEmail='';
 let plans=[];                 // [{id,name,role}]
 let pid=null,plan=null,role=null;
@@ -400,7 +401,7 @@ const editable=()=>C.canEdit(role);
 // ---------- 小工具 ----------
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200);}
 let askResolve=null;
-function ask(msg,{ok='确定',cancel='取消',danger=false}={}){
+function ask(msg,{ok=tr('ok'),cancel=tr('cancel'),danger=false}={}){
   if(askResolve)askResolve(false);
   $('ask-msg').textContent=msg;$('ask-yes').textContent=ok;$('ask-yes').className=danger?'danger':'primary';
   $('ask-no').textContent=cancel||'';$('ask-no').style.display=cancel?'':'none';
@@ -408,13 +409,14 @@ function ask(msg,{ok='确定',cancel='取消',danger=false}={}){
   return new Promise(r=>{askResolve=r;});
 }
 function closeAsk(v){$('ask-overlay').classList.remove('open');const r=askResolve;askResolve=null;if(r)r(v);}
-const notify=msg=>ask(msg,{ok:'知道了',cancel:null});
+const notify=msg=>ask(msg,{ok:tr('gotIt'),cancel:null});
 function openOv(id){$(id).classList.add('open');}
 function closeOv(id){$(id).classList.remove('open');}
-function gate(msg,showBtn){$('gate-msg').textContent=msg;$('btn-signin').style.display=showBtn?'':'none';openOv('gate');}
-function fail(e){console.error(e);toast(e&&e.code==='permission-denied'?'你没有修改这份日历的权限':'保存失败，请检查网络');}
+let gateKey=null,gateBtn=false;
+function gate(key,showBtn,extra=''){gateKey=key;gateBtn=showBtn;$('gate-msg').textContent=tr(key)+extra;$('btn-signin').style.display=showBtn?'':'none';openOv('gate');}
+function fail(e){console.error(e);toast(e&&e.code==='permission-denied'?tr('noPerm'):tr('saveFail'));}
 
-// ---------- 资料存取（真资料走 Firestore；?demo 走本机假资料） ----------
+// ---------- 資料存取（真資料走 Firestore；?demo 走本機假資料） ----------
 const store={
   addItem(data){
     if(DEMO){items.push({id:'i'+Math.random().toString(36).slice(2),...data});render();return;}
@@ -422,7 +424,7 @@ const store={
   },
   saveItem(id,patch){
     if(DEMO){Object.assign(items.find(i=>i.id===id)||{},patch);render();return;}
-    const it=items.find(i=>i.id===id);if(it){Object.assign(it,patch);render();} // 先更新画面
+    const it=items.find(i=>i.id===id);if(it){Object.assign(it,patch);render();} // 先更新畫面
     fb.updateDoc(fb.doc(fb.db,'reviewPlans',pid,'items',id),{...patch,updatedAt:fb.serverTimestamp()}).catch(fail);
   },
   delItem(id){
@@ -447,13 +449,13 @@ const store={
   },
 };
 
-// ---------- 项目操作 ----------
+// ---------- 項目操作 ----------
 function nextOrder(){return Date.now();}
 function toggleDone(it){if(!editable())return;store.saveItem(it.id,{done:!it.done,doneAt:!it.done?Date.now():null});}
 function placeItem(id,date){
   const it=items.find(i=>i.id===id);if(!it||!editable())return;
   store.saveItem(id,{date:date||null,order:nextOrder()});
-  if(date)toast(`已排到 ${mdLabel(date)}（${dowLabel(date)}）`);else toast('已放回待安排');
+  toast(date?tr('placed',{d:dayLabel(date)}):tr('unscheduled'));
 }
 function startPick(id){
   if(!editable())return;
@@ -466,18 +468,18 @@ function onDayClick(date){
   return false;
 }
 
-// ---------- 画面元件 ----------
+// ---------- 畫面元件 ----------
 function subjOf(it){return C.subjectOf(plan,it.subjectId);}
 function chip(it,{full=false}={}){
   const s=subjOf(it);
   const c=el('div','chip'+(full?' full':'')+(it.done?' done':'')+(C.isOverdue(it,today())?' overdue':''));
-  const ck=el('button','ck',it.done?'☑':'☐');ck.title=it.done?'取消完成':'做完了';
+  const ck=el('button','ck',it.done?'☑':'☐');
   ck.disabled=!editable();
   ck.addEventListener('click',e=>{e.stopPropagation();if(view.picking){onDayClick(it.date);return;}toggleDone(it);});
   const dot=el('span','dot');dot.style.background=s?safeColor(s.color):'#aaa';
-  c.append(ck,dot,el('span','t',it.title));c.title=(s?s.name+'｜':'')+it.title;
+  c.append(ck,dot,el('span','t',it.title));c.title=(s?s.name+' | ':'')+it.title;
   c.addEventListener('click',e=>{
-    if(view.picking)return; // 交给格子处理
+    if(view.picking)return; // 交給格子處理
     e.stopPropagation();openItemMenu(it);
   });
   if(editable()&&!MOBILE.matches){
@@ -488,8 +490,8 @@ function chip(it,{full=false}={}){
 }
 function examBadge(ex,{full=false}={}){
   const s=C.subjectOf(plan,ex.subjectId);const col=s?safeColor(s.color):'#666';
-  const b=el('div','exam '+(ex.kind==='major'?'major':'minor')+(full?' full':''),`★ ${s?s.name:''}${ex.kind==='major'?'大考':'小考'}${ex.title?'：'+ex.title:''}`);
-  b.style.borderColor=col;if(ex.kind==='major')b.style.background=col;else b.style.color=col;
+  const b=el('div','exam '+(ex.kind==='minor'?'minor':'major')+(full?' full':''),examText(ex));
+  b.style.borderColor=col;if(ex.kind!=='minor')b.style.background=col;else b.style.color=col;
   b.addEventListener('click',e=>{if(view.picking)return;e.stopPropagation();if(editable())openExamEdit(ex);});
   return b;
 }
@@ -500,7 +502,7 @@ function dropTarget(node,date){
   node.addEventListener('drop',e=>{e.preventDefault();node.classList.remove('dragover');const id=e.dataTransfer.getData('text/plain');if(id)placeItem(id,date);});
 }
 
-// ---------- 渲染 ----------
+// ---------- 畫面 ----------
 function render(){
   if(!plan)return;
   document.body.classList.toggle('readonly',!editable());
@@ -509,24 +511,24 @@ function render(){
 }
 function renderHeader(){
   const sel=$('plan-select');sel.replaceChildren();
-  plans.forEach(p=>{const o=el('option',null,p.role==='owner'?p.name:`${p.name}（${p.role==='editor'?'可编辑':'只能看'}）`);o.value=p.id;o.selected=p.id===pid;sel.appendChild(o);});
-  const o=el('option',null,'＋ 新增复习日历');o.value='__new';sel.appendChild(o);
+  plans.forEach(p=>{const o=el('option',null,p.role==='owner'?p.name:p.name+tr(p.role==='editor'?'roleEdit':'roleView'));o.value=p.id;o.selected=p.id===pid;sel.appendChild(o);});
+  const o=el('option',null,tr('newPlanOpt'));o.value='__new';sel.appendChild(o);
   const t=today(),nx=C.nextExam(exams,t);
   const ne=$('next-exam');ne.replaceChildren();
   if(nx){
-    const s=C.subjectOf(plan,nx.subjectId),n=C.daysBetween(t,nx.date);
-    ne.append('下一场：',el('b',null,`${s?s.name:''}${nx.kind==='major'?'大考':'小考'}${nx.title?'（'+nx.title+'）':''}`),n===0?' 就是今天！':` 还有 ${n} 天`);
-  }else ne.textContent='还没有即将到来的考试';
+    const n=C.daysBetween(t,nx.date);
+    ne.append(tr('nextExam'),el('b',null,examText(nx,{star:false})),n===0?tr('isToday'):tr('daysLeft',{n}));
+  }else ne.textContent=tr('noExam');
   const p=C.progress(items);
-  $('progress').replaceChildren('已完成 ',el('b',null,`${p.done} / ${p.total}`));
+  $('progress').replaceChildren(tr('doneOf'),el('b',null,`${p.done} / ${p.total}`));
   const od=items.filter(i=>C.isOverdue(i,t));
   $('overdue-btn').style.display=od.length?'inline-block':'none';
-  $('overdue-btn').textContent=`⚠ ${od.length} 项过期没做完`;
+  $('overdue-btn').textContent=tr('overdueN',{n:od.length});
   if($('overdue-overlay').classList.contains('open'))renderOverdue();
 }
 function subjectOptions(sel,value,{allowNone=true}={}){
   sel.replaceChildren();
-  if(allowNone){const o=el('option',null,'（不分科目）');o.value='';sel.appendChild(o);}
+  if(allowNone){const o=el('option',null,tr('noSubject'));o.value='';sel.appendChild(o);}
   (plan.subjects||[]).forEach(s=>{const o=el('option',null,s.name);o.value=s.id;sel.appendChild(o);});
   sel.value=value||'';
 }
@@ -534,21 +536,20 @@ function renderPool(){
   const keep=$('new-subject').value;
   subjectOptions($('new-subject'),keep);
   const pool=(C.groupByDate(items)['']||[]);
-  $('pool-count').textContent=`（${pool.length}）`;
+  $('pool-count').textContent=`(${pool.length})`;
   const list=$('pool-list');list.replaceChildren();
-  if(!pool.length)list.appendChild(el('div','empty',items.length?'全部都排好了 👍':'还没有复习项目，先在上面输入吧。'));
+  if(!pool.length)list.appendChild(el('div','empty',items.length?tr('poolAllDone'):tr('poolEmpty')));
   pool.forEach(it=>{
     const s=subjOf(it);
     const row=el('div','pool-item'+(view.picking===it.id?' picked':''));
     const dot=el('span','dot');dot.style.cssText=`width:10px;height:10px;border-radius:50%;flex:none;background:${s?safeColor(s.color):'#aaa'}`;
-    const more=el('button','more ghost edit-only','⋯');more.title='编辑或删除';
+    const more=el('button','more ghost edit-only','⋯');more.title=tr('moreTitle');
     more.addEventListener('click',e=>{e.stopPropagation();openItemMenu(it);});
     row.append(dot,el('span','t',it.title),more);
     row.addEventListener('click',()=>startPick(it.id));
     if(editable()&&!MOBILE.matches){row.draggable=true;row.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',it.id));}
     list.appendChild(row);
   });
-  dropTarget($('pool'),null);
 }
 function cellContent(node,date,{full=false,limit=Infinity}={}){
   const byDate=renderCalendar._g;
@@ -557,6 +558,7 @@ function cellContent(node,date,{full=false,limit=Infinity}={}){
   list.slice(0,limit).forEach(it=>node.appendChild(chip(it,{full})));
   return list;
 }
+function monthTitle(y,m0){return tr('monthTitle',{y,m:m0+1,M:I18N.monthName(m0)});}
 function renderCalendar(){
   renderCalendar._g=C.groupByDate(items);
   const cal=$('cal');cal.replaceChildren();
@@ -568,19 +570,19 @@ function renderCalendar(){
     const wk=el('div','week');
     days.forEach(d=>{
       const col=el('div','wcol'+(d===t?' today':'')+(view.picking?' pickable':''));
-      col.appendChild(el('h4',null,`${dowLabel(d)}  ${mdLabel(d)}`));
+      col.appendChild(el('h4',null,dayLabel(d)));
       cellContent(col,d,{full:true});
       col.addEventListener('click',()=>onDayClick(d));
       dropTarget(col,d);wk.appendChild(col);
     });
     cal.appendChild(wk);return;
   }
-  $('cal-title').textContent=`${view.year}年${view.month+1}月`;
+  $('cal-title').textContent=monthTitle(view.year,view.month);
   const g=el('div','grid');
   g.appendChild(el('div','dow wk-h',''));
-  DOW.forEach(d=>g.appendChild(el('div','dow',d)));
+  for(let i=0;i<7;i++)g.appendChild(el('div','dow',I18N.dow(i)));
   C.monthGrid(view.year,view.month).forEach(week=>{
-    const wk=el('div','wk');const zb=el('button',null,'🔍');zb.title='放大这一周';
+    const wk=el('div','wk');const zb=el('button',null,'🔍');zb.title=tr('zoomWeek');
     zb.addEventListener('click',()=>{view.weekOf=week[0];render();});
     wk.appendChild(zb);g.appendChild(wk);
     week.forEach(d=>{
@@ -589,11 +591,11 @@ function renderCalendar(){
       cell.appendChild(el('div','dn',String(C.parseYmd(d).getDate())));
       const list=cellContent(cell,d,{limit:MAX_IN_CELL});
       if(list.length>MAX_IN_CELL){
-        const mb=el('button','more-btn',`还有 ${list.length-MAX_IN_CELL} 项…`);
+        const mb=el('button','more-btn',tr('moreN',{n:list.length-MAX_IN_CELL}));
         mb.addEventListener('click',e=>{if(view.picking)return;e.stopPropagation();view.weekOf=d;render();});
         cell.appendChild(mb);
       }
-      // 手机：只显示圆点
+      // 手機：只顯示圓點
       const dots=el('div','dots');
       exams.filter(e=>e.date===d).forEach(()=>dots.appendChild(el('i','star','★')));
       list.slice(0,6).forEach(it=>{const i=el('i');const s=subjOf(it);i.style.background=it.done?'#cfd6d3':(s?safeColor(s.color):'#aaa');dots.appendChild(i);});
@@ -610,77 +612,88 @@ function renderCalendar(){
 }
 function renderToday(){
   const t=today();
-  $('today-title').textContent=`今天 ${mdLabel(t)}（${dowLabel(t)}）`;
+  $('today-title').textContent=tr('todayTitle',{d:dayLabel(t)});
   const box=$('today-list');box.replaceChildren();
   exams.filter(e=>e.date===t).forEach(ex=>box.appendChild(examBadge(ex,{full:true})));
   const list=(renderCalendar._g||C.groupByDate(items))[t]||[];
   list.forEach(it=>box.appendChild(chip(it,{full:true})));
-  if(!list.length&&!box.children.length)box.appendChild(el('div','empty','今天没有安排复习项目'));
+  if(!list.length&&!box.children.length)box.appendChild(el('div','empty',tr('nothingToday')));
 }
 function renderDayPanel(){
   const p=$('day-panel');p.replaceChildren();
   if(view.weekOf)return;
   const d=view.selDay;
-  p.appendChild(el('h3',null,`${mdLabel(d)}（${dowLabel(d)}）`));
+  p.appendChild(el('h3',null,dayLabel(d)));
   exams.filter(e=>e.date===d).forEach(ex=>p.appendChild(examBadge(ex,{full:true})));
   const list=(renderCalendar._g||{})[d]||[];
   list.forEach(it=>p.appendChild(chip(it,{full:true})));
-  if(!list.length)p.appendChild(el('div','empty','这天没有复习项目'));
+  if(!list.length)p.appendChild(el('div','empty',tr('nothingDay')));
 }
 function renderExams(){
   const {upcoming,past}=C.splitExams(exams,today());
   const row=(ex,isPast)=>{
     const s=C.subjectOf(plan,ex.subjectId);
     const r=el('div','exam-row'+(isPast?' exam-past':''));
-    const sn=el('span','s',`★ ${s?s.name:'（不分科目）'}`);if(s)sn.style.color=safeColor(s.color);
-    r.append(el('span','d',`${mdLabel(ex.date)}（${dowLabel(ex.date)}）`),sn,
-      el('span','k '+(ex.kind==='major'?'major':'minor'),ex.kind==='major'?'大考':'小考'),
+    const sn=el('span','s',`★ ${s?s.name:tr('noSubject')}`);if(s)sn.style.color=safeColor(s.color);
+    r.append(el('span','d',dayLabel(ex.date)),sn,
+      el('span','k '+(ex.kind==='minor'?'minor':'major'),kindLabel(ex.kind)),
       el('span','ti',ex.title||''));
-    if(!isPast){const n=C.daysBetween(today(),ex.date);r.appendChild(el('span','left',n===0?'今天':`还有 ${n} 天`));}
+    if(!isPast){const n=C.daysBetween(today(),ex.date);r.appendChild(el('span','left',n===0?tr('leftToday'):tr('leftN',{n})));}
     r.addEventListener('click',()=>{if(editable())openExamEdit(ex);});
     return r;
   };
   const up=$('exam-upcoming');up.replaceChildren();
-  if(!upcoming.length)up.appendChild(el('div','empty','还没有即将到来的考试'));
+  if(!upcoming.length)up.appendChild(el('div','empty',tr('noExam')));
   upcoming.forEach(ex=>up.appendChild(row(ex,false)));
   const pa=$('exam-past');pa.replaceChildren();
   past.forEach(ex=>pa.appendChild(row(ex,true)));
   $('exam-past-box').style.display=past.length?'':'none';
-  $('exam-past-title').textContent=`已结束（${past.length}）`;
+  $('exam-past-title').textContent=tr('pastN',{n:past.length});
 }
 function renderPickBar(){
   const it=items.find(i=>i.id===view.picking);
   if(view.picking&&!it)view.picking=null;
   $('pick-bar').classList.toggle('open',!!it);
-  if(it){$('pick-msg').textContent=`点一天，放入「${it.title}」`;$('pick-pool').style.display=it.date?'':'none';}
+  if(it){$('pick-msg').textContent=tr('pickMsg',{t:it.title});$('pick-pool').style.display=it.date?'':'none';}
 }
 function renderOverdue(){
   const box=$('overdue-list');box.replaceChildren();
   const od=items.filter(i=>C.isOverdue(i,today())).sort((a,b)=>a.date<b.date?-1:1);
-  if(!od.length)box.appendChild(el('div','empty','没有过期的项目了 👍'));
+  if(!od.length)box.appendChild(el('div','empty',tr('noOverdue')));
   od.forEach(it=>{
     const r=el('div','share-row');r.style.marginBottom='6px';
     const c=chip(it,{full:true});c.style.flex='1';
-    const mv=el('button','edit-only',`${mdLabel(it.date)} → 改日期`);
+    const mv=el('button','edit-only',tr('reschedule',{d:mdLabel(it.date)}));
     mv.addEventListener('click',()=>{closeOv('overdue-overlay');view.weekOf=null;startPick(it.id);});
     r.append(c,mv);box.appendChild(r);
   });
 }
 
-// ---------- 分页 ----------
+// ---------- 分頁 ----------
 function setTab(t){
   view.tab=t;
   ['cal','pool','exams'].forEach(k=>{$('tab-'+k).classList.toggle('on',k===t);document.body.classList.toggle('tab-'+k,k===t);});
   render();
 }
 
-// ---------- 项目选单与编辑 ----------
+// ---------- 語言 ----------
+function renderLangSelect(){
+  const sel=$('lang-select');sel.replaceChildren();
+  I18N.LANGS.forEach(([v,label])=>{const o=el('option',null,label);o.value=v;o.selected=v===I18N.lang;sel.appendChild(o);});
+}
+$('lang-select').addEventListener('change',e=>{
+  I18N.setLang(e.target.value);
+  if(gateKey&&$('gate').classList.contains('open'))gate(gateKey,gateBtn);
+  if(DEMO)startDemo();else render();
+});
+
+// ---------- 項目選單與編輯 ----------
 let menuItem=null;
 function openItemMenu(it){
   if(!editable())return;
   menuItem=it;$('im-title').textContent=it.title;
   $('im-pool').style.display=it.date?'':'none';
-  $('im-move').textContent=it.date?'📅 改到其他日期':'📅 排到某一天';
+  $('im-move').textContent=tr(it.date?'imMove':'imSchedule');
   openOv('item-menu');
 }
 $('im-close').addEventListener('click',()=>closeOv('item-menu'));
@@ -689,7 +702,7 @@ $('im-pool').addEventListener('click',()=>{closeOv('item-menu');placeItem(menuIt
 $('im-edit').addEventListener('click',()=>{closeOv('item-menu');openItemEdit(menuItem);});
 $('im-del').addEventListener('click',async()=>{
   closeOv('item-menu');const it=menuItem;
-  if(await ask(`删除「${it.title}」？`,{ok:'删除',danger:true}))store.delItem(it.id);
+  if(await ask(tr('delConfirm',{t:it.title}),{ok:tr('delete'),danger:true}))store.delItem(it.id);
 });
 let editItemId=null;
 function openItemEdit(it){
@@ -699,7 +712,7 @@ function openItemEdit(it){
 }
 $('ie-cancel').addEventListener('click',()=>closeOv('item-edit'));
 $('ie-save').addEventListener('click',()=>{
-  const title=$('ie-title').value.trim();if(!title){notify('名称不能空白');return;}
+  const title=$('ie-title').value.trim();if(!title){notify(tr('nameEmpty'));return;}
   const it=items.find(i=>i.id===editItemId);if(!it)return closeOv('item-edit');
   const date=$('ie-date').value||null,done=$('ie-done').checked;
   const patch={title,subjectId:$('ie-subject').value||null,date,done};
@@ -709,23 +722,23 @@ $('ie-save').addEventListener('click',()=>{
 });
 $('ie-title').addEventListener('keydown',e=>{if(e.key==='Enter')$('ie-save').click();});
 
-// ---------- 新增项目 ----------
+// ---------- 新增項目 ----------
 $('btn-add-items').addEventListener('click',()=>{
   if(!editable())return;
   const titles=C.parseBulk($('new-items').value).map(s=>s.slice(0,80));
   if(!titles.length){$('new-items').focus();return;}
   const subjectId=$('new-subject').value||null,base=Date.now();
   titles.forEach((title,i)=>store.addItem({title,subjectId,date:null,done:false,doneAt:null,order:base+i,createdAt:base+i}));
-  $('new-items').value='';toast(`已加入 ${titles.length} 项`);
+  $('new-items').value='';toast(tr('addedN',{n:titles.length}));
 });
 $('new-items').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))$('btn-add-items').click();});
 
-// ---------- 考试编辑 ----------
+// ---------- 考試編輯 ----------
 let editExamId=null,examKind='major';
 function setKind(k){examKind=k;$('ee-major').classList.toggle('on',k==='major');$('ee-minor').classList.toggle('on',k==='minor');}
 function openExamEdit(ex){
   editExamId=ex?ex.id:null;
-  $('ee-heading').textContent=ex?'编辑考试':'新增考试';
+  $('ee-heading').textContent=tr(ex?'editExamTitle':'addExamTitle');
   $('ee-date').value=ex?ex.date:today();
   subjectOptions($('ee-subject'),ex?ex.subjectId:(plan.subjects[0]||{}).id);
   setKind(ex?ex.kind:'major');$('ee-title').value=ex?ex.title||'':'';
@@ -735,26 +748,26 @@ $('ee-major').addEventListener('click',()=>setKind('major'));
 $('ee-minor').addEventListener('click',()=>setKind('minor'));
 $('ee-cancel').addEventListener('click',()=>closeOv('exam-edit'));
 $('ee-save').addEventListener('click',()=>{
-  const date=$('ee-date').value;if(!date){notify('请选择考试日期');return;}
+  const date=$('ee-date').value;if(!date){notify(tr('pickExamDate'));return;}
   const data={date,subjectId:$('ee-subject').value||null,kind:examKind,title:$('ee-title').value.trim().slice(0,60)};
   if(editExamId)store.saveExam(editExamId,data);else store.addExam({...data,createdAt:Date.now()});
   closeOv('exam-edit');
 });
 $('ee-del').addEventListener('click',async()=>{
   closeOv('exam-edit');
-  if(await ask('删除这场考试？',{ok:'删除',danger:true}))store.delExam(editExamId);
+  if(await ask(tr('delExam'),{ok:tr('delete'),danger:true}))store.delExam(editExamId);
 });
 $('btn-add-exam').addEventListener('click',()=>openExamEdit(null));
 
-// ---------- 设置（名称、科目） ----------
+// ---------- 設定（名稱、科目） ----------
 let draftSubjects=[];
 function renderSubjects(){
   const box=$('st-subjects');box.replaceChildren();
   draftSubjects.forEach((s,idx)=>{
     const r=el('div','subj-row');r.style.marginBottom='6px';
     const c=el('input');c.type='color';c.value=safeColor(s.color);c.addEventListener('input',()=>{s.color=c.value;});
-    const n=el('input');n.type='text';n.maxLength=12;n.value=s.name;n.addEventListener('input',()=>{s.name=n.value;});
-    const d=el('button',null,'删除');
+    const n=el('input');n.type='text';n.maxLength=20;n.value=s.name;n.addEventListener('input',()=>{s.name=n.value;});
+    const d=el('button',null,tr('delete'));
     d.addEventListener('click',()=>{draftSubjects.splice(idx,1);renderSubjects();});
     r.append(c,n,d);box.appendChild(r);
   });
@@ -772,29 +785,29 @@ $('st-add').addEventListener('click',()=>{
 $('st-new').addEventListener('keydown',e=>{if(e.key==='Enter')$('st-add').click();});
 $('st-cancel').addEventListener('click',()=>closeOv('settings'));
 $('st-save').addEventListener('click',()=>{
-  const subjects=draftSubjects.map(s=>({id:s.id,name:s.name.trim().slice(0,12)||'未命名',color:safeColor(s.color)}));
+  const subjects=draftSubjects.map(s=>({id:s.id,name:s.name.trim().slice(0,20)||tr('untitled'),color:safeColor(s.color)}));
   store.savePlan({name:$('st-name').value.trim().slice(0,40)||plan.name,subjects});
   closeOv('settings');
 });
 
-// ---------- 分享（做法同周行程） ----------
+// ---------- 分享（做法同週行程） ----------
 function renderShare(){
   const list=$('sh-list');list.replaceChildren();
   const rows=[...(plan.editors||[]).map(e=>[e,'edit']),...(plan.viewers||[]).map(e=>[e,'view'])];
-  if(!rows.length)list.appendChild(el('div','empty','还没有分享给任何人'));
+  if(!rows.length)list.appendChild(el('div','empty',tr('shareNone')));
   rows.forEach(([email,level])=>{
     const r=el('div','share-row');r.style.margin='6px 0';
-    const sel=el('select');[['edit','可编辑'],['view','只能看']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;o.selected=v===level;sel.appendChild(o);});
+    const sel=el('select');[['edit','canEdit'],['view','viewOnly']].forEach(([v,k])=>{const o=el('option',null,tr(k));o.value=v;o.selected=v===level;sel.appendChild(o);});
     sel.addEventListener('change',()=>store.savePlan(C.addShare(plan,email,sel.value)));
-    const rm=el('button',null,'移除');
-    rm.addEventListener('click',async()=>{closeOv('share');if(await ask(`不再分享给 ${email}？`,{ok:'移除',danger:true}))store.savePlan(C.removeShare(plan,email));openOv('share');});
+    const rm=el('button',null,tr('remove'));
+    rm.addEventListener('click',async()=>{closeOv('share');if(await ask(tr('unshare',{e:email}),{ok:tr('remove'),danger:true}))store.savePlan(C.removeShare(plan,email));openOv('share');});
     r.append(el('span','em',email),sel,rm);list.appendChild(r);
   });
 }
 function onShareAdd(){
   if(role!=='owner')return;
-  try{store.savePlan(C.addShare(plan,$('sh-email').value,$('sh-level').value));$('sh-email').value='';toast('✓ 已分享');}
-  catch(e){toast(e.message==='self'?'这是你自己的账号喔':'请输入正确的 Email');}
+  try{store.savePlan(C.addShare(plan,$('sh-email').value,$('sh-level').value));$('sh-email').value='';toast(tr('shared'));}
+  catch(e){toast(e.message==='self'?tr('selfShare'):tr('badEmail'));}
 }
 $('btn-share').addEventListener('click',()=>{renderShare();openOv('share');});
 $('sh-add').addEventListener('click',onShareAdd);
@@ -808,32 +821,32 @@ function renderPrint(){
   const weeks=view.weekOf?[C.weekDays(view.weekOf)]:C.monthGrid(view.year,view.month);
   const first=weeks[0][0],last=weeks[weeks.length-1][6];
   pr.className=view.weekOf?'week':'';
-  const title=view.weekOf?`${mdLabel(first)} – ${mdLabel(last)} 复习计划`:`${view.year}年${view.month+1}月 复习计划`;
+  const title=view.weekOf?tr('printWeek',{a:mdLabel(first),b:mdLabel(last)}):tr('printMonth',{y:view.year,m:view.month+1,M:I18N.monthName(view.month)});
   pr.appendChild(el('h1',null,`${plan.name}　${title}`));
   const inRange=exams.filter(e=>e.date>=first&&e.date<=last).sort((a,b)=>a.date<b.date?-1:1);
   const ex=el('div','pexams');
-  ex.textContent=inRange.length?'考试：'+inRange.map(e=>{const s=C.subjectOf(plan,e.subjectId);return `★${mdLabel(e.date)} ${s?s.name:''}${e.kind==='major'?'大考':'小考'}${e.title?'（'+e.title+'）':''}`;}).join('　'):'这段期间没有考试';
+  ex.textContent=inRange.length?tr('examsPrefix')+inRange.map(e=>`★${mdLabel(e.date)} `+examText(e,{star:false})).join('　'):tr('noExamsRange');
   pr.appendChild(ex);
   const tb=el('table'),hr=el('tr');
-  DOW.forEach(d=>hr.appendChild(el('th',null,'星期'+d)));
+  for(let i=0;i<7;i++)hr.appendChild(el('th',null,I18N.dowFull(i)));
   const th=el('thead');th.appendChild(hr);tb.appendChild(th);
   const body=el('tbody');let maxInDay=0;
   weeks.forEach(week=>{
-    const tr=el('tr');
+    const tr2=el('tr');
     week.forEach(d=>{
       const dayEx=exams.filter(e=>e.date===d),list=g[d]||[];maxInDay=Math.max(maxInDay,list.length+dayEx.length);
       const other=!view.weekOf&&C.parseYmd(d).getMonth()!==view.month;
       const td=el('td',(other?'other':'')+(dayEx.length?' examday':''));
-      td.appendChild(el('div','pd',view.weekOf?`${mdLabel(d)}`:String(C.parseYmd(d).getDate())));
-      dayEx.forEach(e=>{const s=C.subjectOf(plan,e.subjectId);td.appendChild(el('div','pe '+(e.kind==='major'?'major':'minor'),`★ ${s?s.name:''}${e.kind==='major'?'大考':'小考'}${e.title?' '+e.title:''}`));});
+      td.appendChild(el('div','pd',view.weekOf?mdLabel(d):String(C.parseYmd(d).getDate())));
+      dayEx.forEach(e=>td.appendChild(el('div','pe '+(e.kind==='minor'?'minor':'major'),examText(e))));
       list.forEach(it=>{
         const line=el('div','pi');line.append(it.done?'☑ ':'☐ ');
         const m=C.subjectMark(subjOf(it));if(m)line.appendChild(el('span','m',m));
         line.append(it.title);td.appendChild(line);
       });
-      tr.appendChild(td);
+      tr2.appendChild(td);
     });
-    body.appendChild(tr);
+    body.appendChild(tr2);
   });
   tb.appendChild(body);pr.appendChild(tb);
   if(!view.weekOf&&maxInDay>5)pr.classList.add('small');
@@ -841,7 +854,7 @@ function renderPrint(){
 $('btn-print').addEventListener('click',()=>{renderPrint();window.print();});
 window.addEventListener('beforeprint',renderPrint);
 
-// ---------- 绑定 ----------
+// ---------- 綁定 ----------
 $('tab-cal').addEventListener('click',()=>setTab('cal'));
 $('tab-pool').addEventListener('click',()=>setTab('pool'));
 $('tab-exams').addEventListener('click',()=>setTab('exams'));
@@ -866,13 +879,13 @@ document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
   if(askResolve){closeAsk(false);return;}
   if(view.picking){view.picking=null;render();return;}
-  ['item-menu','item-edit','overdue-overlay','exam-edit','settings','share','new-plan'].forEach(closeOv);
+  ['item-menu','item-edit','overdue-overlay','exam-edit','settings','share','new-plan','scan'].forEach(id=>{if($(id))closeOv(id);});
 });
 MOBILE.addEventListener('change',render);
-// 跨过午夜时，“今天”和过期标示要更新
+// 跨過午夜時，「今天」和過期標示要更新
 let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();render();}},60000);
 
-// ---------- 日历载入 ----------
+// ---------- 日曆載入 ----------
 async function listPlans(){
   const col=fb.collection(fb.db,'reviewPlans');
   const [own,ed,vw]=await Promise.all([
@@ -898,14 +911,14 @@ $('np-name').addEventListener('keydown',e=>{if(e.key==='Enter')$('np-save').clic
 async function createPlan(name){
   const ref=await fb.addDoc(fb.collection(fb.db,'reviewPlans'),{
     ownerUid:user.uid,ownerEmail:myEmail,name,editors:[],viewers:[],
-    subjects:C.DEFAULT_SUBJECTS.map(s=>({...s})),createdAt:Date.now(),updatedAt:fb.serverTimestamp()});
+    subjects:C.defaultSubjects(I18N.lang),createdAt:Date.now(),updatedAt:fb.serverTimestamp()});
   plans=await listPlans();return ref.id;
 }
 $('plan-select').addEventListener('change',async e=>{
   const v=e.target.value;
   if(v!=='__new'){openPlan(v);return;}
   e.target.value=pid;
-  if(DEMO){toast('示范模式不能新增');return;}
+  if(DEMO){toast(tr('demoNoNew'));return;}
   const name=await askNewPlan(true);if(!name)return;
   try{openPlan(await createPlan(name));}catch(err){fail(err);}
 });
@@ -915,8 +928,8 @@ function openPlan(id){
   try{localStorage.setItem('er_last_plan',id);}catch(e){}
   const onErr=e=>{
     console.error(e);
-    if(e.code==='permission-denied'){toast('你已经没有这份日历的权限');plans=plans.filter(p=>p.id!==id);if(plans[0]&&plans[0].id!==id)openPlan(plans[0].id);}
-    else toast('连线错误');
+    if(e.code==='permission-denied'){toast(tr('lostPerm'));plans=plans.filter(p=>p.id!==id);if(plans[0]&&plans[0].id!==id)openPlan(plans[0].id);}
+    else toast(tr('connErr'));
   };
   unsubs.push(fb.onSnapshot(fb.doc(fb.db,'reviewPlans',id),snap=>{
     if(!snap.exists()){onErr({code:'permission-denied'});return;}
@@ -935,68 +948,69 @@ function openPlan(id){
   },onErr));
 }
 
-// ---------- 示范资料（网址加 ?demo） ----------
+// ---------- 示範資料（網址加 ?demo） ----------
 function startDemo(){
-  const t=today(),A=n=>C.addDays(t,n);
+  const t=today(),A=n=>C.addDays(t,n),en=isEn();
   user={uid:'demo'};myEmail='parent@example.com';role='owner';pid='demo';
-  plan={id:'demo',name:'小明的复习（示范）',ownerUid:'demo',ownerEmail:myEmail,editors:['kid@example.com'],viewers:[],subjects:C.DEFAULT_SUBJECTS.map(s=>({...s}))};
+  plan={id:'demo',name:en?"Alex's review (demo)":'小明的複習（示範）',ownerUid:'demo',ownerEmail:myEmail,editors:['kid@example.com'],viewers:[],subjects:C.defaultSubjects(I18N.lang)};
   plans=[{id:'demo',name:plan.name,role:'owner'}];
-  let n=0;const mk=(title,subjectId,date,done=false)=>({id:'i'+(n++),title,subjectId,date,done,order:n,createdAt:n});
-  items=[
-    mk('英语 U1 单字','english',A(-2),true),mk('自然 1-2 节','science',A(-2)),mk('数学 第1章 练习卷','math',A(-1),true),
-    mk('英语 U1 课文朗读','english',t,true),mk('数学 第2章','math',t),mk('社会 L3 重点整理','social',t),
-    mk('国语 第5课 生字','chinese',A(1)),mk('数学 第3章','math',A(1)),mk('自然 3-4 节','science',A(2)),
-    mk('英语 U2 单字','english',A(3)),mk('国语 第6课','chinese',A(3)),mk('数学 第4章','math',A(3)),mk('社会 L4','social',A(3)),mk('自然 习作','science',A(3)),
-    mk('数学 总复习卷','math',null),mk('英语 文法 现在完成式','english',null),mk('国语 成语整理','chinese',null),mk('社会 地图题',null,null),
-  ];
+  const L=en?['English U1 vocab','Science 1-2','Math Ch. 1 worksheet','English U1 reading aloud','Math Ch. 2','Social Studies L3 notes','Chinese L5 characters','Math Ch. 3','Science 3-4','English U2 vocab','Chinese L6','Math Ch. 4','Social Studies L4','Science workbook','Math review sheet','English grammar: present perfect','Chinese idioms','Social Studies map questions']
+    :['英語 U1 單字','自然 1-2 節','數學 第1章 練習卷','英語 U1 課文朗讀','數學 第2章','社會 L3 重點整理','國語 第5課 生字','數學 第3章','自然 3-4 節','英語 U2 單字','國語 第6課','數學 第4章','社會 L4','自然 習作','數學 總複習卷','英語 文法 現在完成式','國語 成語整理','社會 地圖題'];
+  const S=['english','science','math','english','math','social','chinese','math','science','english','chinese','math','social','science','math','english','chinese',null];
+  const D=[A(-2),A(-2),A(-1),t,t,t,A(1),A(1),A(2),A(3),A(3),A(3),A(3),A(3),null,null,null,null];
+  const done=[true,false,true,true];
+  items=L.map((title,i)=>({id:'i'+i,title,subjectId:S[i],date:D[i],done:!!done[i],order:i,createdAt:i}));
+  const X=en?['Ch. 3-4','Final','Final','Final','L1-2']:['第3-4章','期末考','期末考','期末考','L1-2'];
   exams=[
-    {id:'e1',date:A(2),subjectId:'math',kind:'minor',title:'第3-4章'},
-    {id:'e2',date:A(9),subjectId:'english',kind:'major',title:'期末考'},
-    {id:'e3',date:A(10),subjectId:'math',kind:'major',title:'期末考'},
-    {id:'e4',date:A(10),subjectId:'science',kind:'major',title:'期末考'},
-    {id:'e5',date:A(-6),subjectId:'social',kind:'minor',title:'L1-2'},
+    {id:'e1',date:A(2),subjectId:'math',kind:'minor',title:X[0]},
+    {id:'e2',date:A(9),subjectId:'english',kind:'major',title:X[1]},
+    {id:'e3',date:A(10),subjectId:'math',kind:'major',title:X[2]},
+    {id:'e4',date:A(10),subjectId:'science',kind:'major',title:X[3]},
+    {id:'e5',date:A(-6),subjectId:'social',kind:'minor',title:X[4]},
   ];
-  $('user-email').textContent='示范模式';$('btn-signout').style.display='none';
-  setTab('cal');
+  $('user-email').textContent=tr('demoUser');$('btn-signout').style.display='none';
+  setTab(view.tab||'cal');
 }
 
-// ---------- 启动 ----------
+// ---------- 啟動 ----------
+I18N.apply();renderLangSelect();
 async function start(){
   if(DEMO){startDemo();return;}
   const cfg=window.FIREBASE_CONFIG;
-  if(!cfg||!cfg.apiKey){gate('尚未设定 Firebase。',false);return;}
-  if(location.protocol==='file:'){gate('请透过网址开启这个页面；直接开启档案不能登录（可以在网址后加 ?demo 看示范）。',false);return;}
+  if(!cfg||!cfg.apiKey){gate('noFirebase',false);return;}
+  if(location.protocol==='file:'){gate('fileProto',false);return;}
   let appMod,authMod,fsMod;
   try{[appMod,authMod,fsMod]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);}
-  catch(e){console.error(e);gate('无法载入 Firebase，请检查网络后重新整理。',false);return;}
+  catch(e){console.error(e);gate('loadFbFail',false);return;}
   const app=appMod.initializeApp(cfg);
   const auth=authMod.getAuth(app);
   const db=fsMod.initializeFirestore(app,{localCache:fsMod.persistentLocalCache()});
-  fb={...fsMod,db};
+  fb={...fsMod,db,app};
   $('btn-signin').addEventListener('click',async()=>{
     $('gate-err').textContent='';
     try{await authMod.signInWithPopup(auth,new authMod.GoogleAuthProvider());}
-    catch(e){console.error(e);if(e.code!=='auth/popup-closed-by-user')$('gate-err').textContent='登录失败：'+(e.code||e.message);}
+    catch(e){console.error(e);if(e.code!=='auth/popup-closed-by-user')$('gate-err').textContent=tr('signinFail')+(e.code||e.message);}
   });
   $('btn-signout').addEventListener('click',async()=>{await authMod.signOut(auth);location.reload();});
   authMod.onAuthStateChanged(auth,async u=>{
     if(!u){
-      if(window.IN_LINE_APP){gate('LINE 里不能用 Google 登录。请点右上角“⋯”，选“用预设浏览器开启”。',false);return;}
-      gate('用 Google 账号登录。家长和孩子各用自己的账号，看的是同一份复习日历。',true);return;
+      if(window.IN_LINE_APP){gate('lineMsg',false);return;}
+      gate('gateMsg',true);return;
     }
     user=u;myEmail=C.normalizeEmail(u.email);$('user-email').textContent=myEmail;$('user-email').title=myEmail;
-    gate('载入中⋯',false);
+    gate('loading',false);
     try{
       plans=await listPlans();
       let target=null;
-      if(!plans.length){closeOv('gate');const name=await askNewPlan(false);target=await createPlan(name);}
+      if(!plans.length){closeOv('gate');gateKey=null;const name=await askNewPlan(false);target=await createPlan(name);}
       else{let last=null;try{last=localStorage.getItem('er_last_plan');}catch(e){}
         target=(plans.find(p=>p.id===last)||plans.find(p=>p.role==='owner')||plans[0]).id;}
-      closeOv('gate');setTab('cal');openPlan(target);
-    }catch(e){console.error(e);gate('载入失败：'+(e.code||e.message),true);}
+      closeOv('gate');gateKey=null;setTab('cal');openPlan(target);
+    }catch(e){console.error(e);gate('loadFail',true,e.code||e.message);}
   });
 }
 start();
 </script>
+<script src="scan.js"></script>
 </body>
 </html>
