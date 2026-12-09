@@ -28,7 +28,7 @@
   --bg:#f6f7f5;--card:#fff;--line:#dfe3df;--text:#24302e;--muted:#6f7b78;
   --danger:#c8463d;--danger-soft:#fdecea;--today:#f2b632;
 }
-body{font-family:-apple-system,"PingFang SC","PingFang TC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.4;}
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.4;}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:7px 12px;}
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
 button.danger{background:var(--danger);border-color:var(--danger);color:#fff;}
@@ -936,6 +936,7 @@ function openPlan(id){
     plan={id,...snap.data()};plan.subjects=plan.subjects||[];
     role=C.roleFor(plan,user.uid,myEmail);
     if(!role){onErr({code:'permission-denied'});return;}
+    const fixed=C.canEdit(role)&&C.fixOldSubjectNames(plan.subjects);if(fixed){plan.subjects=fixed;store.savePlan({subjects:fixed});}
     const p=plans.find(x=>x.id===id);if(p){p.name=plan.name;p.role=role;}
     if($('share').classList.contains('open'))renderShare();
     render();
